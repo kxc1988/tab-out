@@ -26,6 +26,49 @@
 // All open tabs — populated by fetchOpenTabs()
 let openTabs = [];
 
+// Memory usage per tab ID (in bytes), fetched via chrome.processes API
+let tabMemoryUsage = {};
+
+/**
+ * fetchTabMemoryUsage()
+ *
+ * Queries chrome.processes.getTabInfo() for every open tab to get
+ * memory usage. Results are stored in tabMemoryUsage keyed by tab ID.
+ * Falls back gracefully if the processes API is unavailable.
+ */
+async function fetchTabMemoryUsage() {
+  tabMemoryUsage = {};
+  try {
+    const tabIds = openTabs.filter(t => t.id).map(t => t.id);
+    for (const tabId of tabIds) {
+      try {
+        const info = await chrome.processes.getTabInfo(tabId);
+        if (info && info.memory != null) {
+          tabMemoryUsage[tabId] = info.memory;
+        }
+      } catch {
+        // Some tabs (chrome://, extension pages) won't have process info
+      }
+    }
+  } catch {
+    // chrome.processes API not available — fail silently
+  }
+}
+
+/**
+ * formatMemory(bytes)
+ *
+ * Converts bytes to a human-readable memory string.
+ * e.g. 1024 -> "1 KB", 1048576 -> "1.0 MB"
+ */
+function formatMemory(bytes) {
+  if (bytes == null || bytes < 0) return '';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+  if (bytes < 1073741824) return (bytes / 1048576).toFixed(1) + ' MB';
+  return (bytes / 1073741824).toFixed(2) + ' GB';
+}
+
 /**
  * fetchOpenTabs()
  *
@@ -848,10 +891,12 @@ function renderDomainCard(group) {
     const safeTitle = label.replace(/"/g, '&quot;');
     let domain = '';
     try { domain = new URL(tab.url).hostname; } catch {}
+    const memBytes = tabMemoryUsage[tab.id];
+    const memTag = memBytes != null ? `<span class="chip-mem-badge">${formatMemory(memBytes)}</span>` : '';
     const faviconUrl = domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=16` : '';
     return `<div class="page-chip clickable${chipClass}" data-action="focus-tab" data-tab-url="${safeUrl}" title="${safeTitle}">
       ${faviconUrl ? `<img class="chip-favicon" src="${faviconUrl}" alt="" onerror="this.style.display='none'">` : ''}
-      <span class="chip-text">${label}</span>${dupeTag}
+      <span class="chip-text">${label}</span>${dupeTag}${memTag}
       <div class="chip-actions">
         <button class="chip-action chip-save" data-action="defer-single-tab" data-tab-url="${safeUrl}" data-tab-title="${safeTitle}" title="Save for later">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" /></svg>
@@ -1029,6 +1074,8 @@ async function renderStaticDashboard() {
   // --- Fetch tabs ---
   await fetchOpenTabs();
   const realTabs = getRealTabs();
+  // --- Fetch memory usage for each tab ---
+  await fetchTabMemoryUsage();
 
   // --- Group tabs by domain ---
   // Landing pages (Gmail inbox, Twitter home, etc.) get their own special group
@@ -1160,6 +1207,19 @@ async function renderStaticDashboard() {
   // --- Footer stats ---
   const statTabs = document.getElementById('statTabs');
   if (statTabs) statTabs.textContent = openTabs.length;
+
+  // --- Memory stats ---
+  const statMemory = document.getElementById('statMemory');
+  const memoryStatWrap = document.getElementById('memoryStatWrap');
+  if (statMemory) {
+    const totalBytes = Object.values(tabMemoryUsage).reduce((sum, b) => sum + b, 0);
+    if (totalBytes > 0) {
+      statMemory.textContent = formatMemory(totalBytes);
+      if (memoryStatWrap) memoryStatWrap.style.display = 'block';
+    } else {
+      if (memoryStatWrap) memoryStatWrap.style.display = 'none';
+    }
+  }
 
   // --- Check for duplicate Tab Out tabs ---
   checkTabOutDupes();
