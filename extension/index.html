@@ -1,135 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tab Out</title>
-
-  <!-- Google Fonts: Newsreader (for headings/numbers) + DM Sans (for body text) -->
+  <title>TabOut</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="container">
-
-
-
-  <!-- ================================================================
-       HEADER — greeting on the left
-       ================================================================ -->
-  <header>
-    <div class="header-left">
-      <!-- "Good afternoon" — written by getGreeting() in app.js -->
-      <h1 id="greeting"></h1>
-      <!-- "Friday, April 4, 2026" — written by getDateDisplay() in app.js -->
-      <div class="date" id="dateDisplay"></div>
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><h1>TabOut</h1><p class="sidebar-sub">Browser Manager</p></div>
+    <div class="sidebar-nav">
+      <a class="nav-item active" href="#" data-page="tabs"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">tab</span><span>Tabs</span></a>
+      <a class="nav-item" href="#" data-page="bookmarks"><span class="material-symbols-outlined">bookmark</span><span>Bookmarks</span></a>
+      <a class="nav-item" href="#" data-page="history"><span class="material-symbols-outlined">history</span><span>History</span></a>
     </div>
-  </header>
-
-  <!-- ================================================================
-       TAB OUT DUPES BANNER — appears when you have extra Tab Out tabs open
-       Hidden by default; app.js shows it when dupeTabOutCount > 1
-       ================================================================ -->
-  <div class="tab-cleanup-banner" id="tabOutDupeBanner" style="display:none">
-    <div class="tab-cleanup-left">
-      <div class="tab-cleanup-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
-        </svg>
-      </div>
-      <div class="tab-cleanup-text">
-        You have <strong id="tabOutDupeCount"></strong> Tab Out tabs open. Keep just this one?
-      </div>
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle"><span class="material-symbols-outlined" id="themeIcon">light_mode</span><span id="themeLabel">Light Mode</span></button>
+      <button class="sidebar-btn"><span class="material-symbols-outlined" style="font-size:16px">extension</span>Manage Extensions</button>
     </div>
-    <button class="tab-cleanup-btn" data-action="close-tabout-dupes">Close extras</button>
-  </div>
-
-  <!-- ================================================================
-       MAIN CONTENT AREA — two-column layout
-       Left: open tabs (domain/mission cards)
-       Right: saved for later checklist
-       The right column only renders when it has items (JS controls this)
-       ================================================================ -->
-  <div class="dashboard-columns" id="dashboardColumns">
-
-    <!-- LEFT COLUMN: Open tabs -->
-    <div class="active-section" id="openTabsSection" style="display:none">
-      <div class="section-header">
-        <h2 id="openTabsSectionTitle">Right now</h2>
-        <div class="section-line"></div>
-        <div class="section-count" id="openTabsSectionCount"></div>
-      </div>
-      <div class="missions" id="openTabsMissions"></div>
+  </nav>
+  <header class="mobile-header" id="mobileHeader"><div class="mobile-brand"><span class="brand-name">TabOut</span></div><button class="mobile-menu-btn" id="mobileMenuBtn"><span class="material-symbols-outlined">menu</span></button></header>
+  <main class="main-content">
+    <div class="page-content" id="page-tabs">
+      <div class="top-bar"><div class="search-box"><span class="material-symbols-outlined search-icon">search</span><input type="text" class="search-input" id="searchInput" placeholder="Search tabs..."></div><div class="top-actions"><button class="btn-close-all" id="closeAllBtn" data-action="close-all-open-tabs"><span class="material-symbols-outlined">delete_sweep</span>Close All <span id="closeAllCount">0</span></button><button class="btn-icon" id="syncBtn" title="Refresh"><span class="material-symbols-outlined">sync</span></button></div></div>
+      <div class="dupe-banner" id="tabOutDupeBanner" style="display:none"><span class="material-symbols-outlined" style="color:#c8713a">warning</span><span>You have <strong id="tabOutDupeCount"></strong> Tab Out tabs open. Keep just this one?</span><button class="btn-dupe" data-action="close-tabout-dupes">Close extras</button></div>
+      <div class="tab-groups" id="openTabsMissions"></div>
     </div>
-
-    <!-- RIGHT COLUMN: Saved for Later checklist -->
-    <div class="deferred-column" id="deferredColumn" style="display:none">
-      <div class="section-header">
-        <h2>Saved for later</h2>
-        <div class="section-line"></div>
-        <div class="section-count" id="deferredCount"></div>
-      </div>
-
-      <!-- Active checklist items — injected by renderDeferredList() in app.js -->
-      <div class="deferred-list" id="deferredList"></div>
-
-      <!-- Empty state — shown when no active deferred tabs -->
-      <div class="deferred-empty" id="deferredEmpty" style="display:none">
-        Nothing saved. Living in the moment.
-      </div>
-
-      <!-- Archive section — collapsed by default -->
-      <div class="deferred-archive" id="deferredArchive" style="display:none">
-        <button class="archive-toggle" id="archiveToggle">
-          <svg class="archive-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
-          Archive
-          <span class="archive-count" id="archiveCount"></span>
-        </button>
-        <div class="archive-body" id="archiveBody" style="display:none">
-          <input type="text" class="archive-search" id="archiveSearch" placeholder="Search archived tabs...">
-          <div class="archive-list" id="archiveList"></div>
-        </div>
-      </div>
+    <div class="page-content" id="page-bookmarks" style="display:none">
+      <div class="page-header"><div><h2 class="page-title">Bookmarks</h2><p class="page-sub">Your Chrome bookmarks, organized.</p></div><div class="search-box"><span class="material-symbols-outlined search-icon">search</span><input type="text" class="search-input" id="bookmarkSearch" placeholder="Search bookmarks..."></div></div>
+      <div class="bento-grid" id="bookmarksGrid"></div>
+      <div class="empty-state" id="bookmarksEmpty" style="display:none"><span class="material-symbols-outlined" style="font-size:48px;opacity:0.3;display:block;margin-bottom:16px">bookmark</span><p style="font-family:var(--font-display);font-size:20px;font-weight:500;color:var(--on-surface);margin-bottom:8px">No bookmarks found</p><p style="font-size:14px">Add bookmarks in Chrome to see them here.</p></div>
     </div>
-
-  </div><!-- end .dashboard-columns -->
-
-  <!-- ================================================================
-       FOOTER — global stats + refresh control
-       ================================================================ -->
-  <footer>
-    <div class="footer-stats">
-      <div class="stat">
-        <div class="stat-num" id="statTabs">—</div>
-        <div class="stat-label">Open tabs</div>
-      </div>
+    <div class="page-content" id="page-history" style="display:none">
+      <div class="page-header"><div><h2 class="page-title">History</h2><p class="page-sub">Your recent browsing activity and frequently visited sites.</p></div><div class="search-box"><span class="material-symbols-outlined search-icon">search</span><input type="text" class="search-input" id="historySearch" placeholder="Search history..."></div></div>
+      <section class="history-section"><h3 class="section-label">Frequently Visited</h3><div class="frequent-grid" id="frequentGrid"></div></section>
+      <section class="history-section"><div class="timeline-header"><h3 class="section-label">Recent Activity</h3><button class="btn-text" id="clearHistoryBtn">Clear Data</button></div><div class="timeline" id="historyTimeline"></div><div class="load-more-wrap"><button class="btn-load-more" id="loadMoreHistory">Load More History</button></div></section>
     </div>
-    <div class="last-refresh">
-      <span style="color: var(--muted); font-size: 11px;"><a href="https://github.com/zarazhangrui/tab-out" target="_top" style="color: var(--muted); text-decoration: underline; text-underline-offset: 2px;">Tab Out</a> by <a href="https://x.com/zarazhangrui" target="_top" style="color: var(--muted); text-decoration: underline; text-underline-offset: 2px;">Zara</a></span>
-    </div>
-  </footer>
-
-</div><!-- end .container -->
-
-<!-- ================================================================
-     TOAST — floats above everything, used for action confirmations
-     Hidden by default via CSS (opacity:0, translateY)
-     ================================================================ -->
-<div class="toast" id="toast">
-  <!-- Checkmark circle icon (Heroicons outline) -->
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-  </svg>
-  <span id="toastText"></span>
-</div>
-
-<!-- Personal config (gitignored) — defines LOCAL_LANDING_PAGE_PATTERNS etc. -->
-<!-- If the file doesn't exist, that's fine — app.js uses sensible defaults. -->
-<script src="config.local.js" onerror="/* no personal config, that's fine */"></script>
-
-<!-- Main dashboard logic — loads last so the DOM is ready -->
-<script src="app.js"></script>
+  </main>
+  <div class="bottom-bar"><div class="bottom-bar-inner">
+    <button class="bottom-action" data-page="tabs"><span class="material-symbols-outlined">tab</span><span class="bottom-label">Tabs</span></button>
+    <button class="bottom-action" data-page="bookmarks"><span class="material-symbols-outlined">bookmark</span><span class="bottom-label">Saved</span></button>
+    <button class="bottom-action primary-action" id="bottomAdd" title="New tab"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">add</span></button>
+    <button class="bottom-action" data-page="history"><span class="material-symbols-outlined">history</span><span class="bottom-label">History</span></button>
+    <button class="bottom-action" id="bottomSync" title="Refresh"><span class="material-symbols-outlined">sync</span><span class="bottom-label">Sync</span></button>
+  </div></div>
+  <div class="toast" id="toast"><span class="material-symbols-outlined">check_circle</span><span id="toastText"></span></div>
+  <script src="config.local.js" onerror="/* ok */"></script>
+  <script src="app.js"></script>
 </body>
 </html>

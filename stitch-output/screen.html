@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TabOut - Tab Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+Four:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"inverse-surface": "#e5e2e1", "surface-bright": "#3a3939", "on-surface": "#e5e2e1", "tertiary-fixed": "#eae1dd", "secondary-fixed": "#e4e2e2", "on-tertiary-container": "#67615e", "on-primary-container": "#626363", "on-surface-variant": "#c4c7c8", "on-tertiary-fixed-variant": "#4b4643", "on-secondary": "#303030", surface: "#141313", "surface-container-lowest": "#0e0e0e", secondary: "#c8c6c6", "surface-tint": "#c6c6c6", error: "#ffb4ab", "secondary-fixed-dim": "#c8c6c6", "primary-fixed-dim": "#c6c6c6", "tertiary-container": "#e7deda", "surface-container": "#201f1f", primary: "#fdfdfc", "inverse-on-surface": "#313030", "primary-container": "#e0e0e0", "on-background": "#e5e2e1", "on-secondary-fixed-variant": "#474747", "surface-container-highest": "#353434", "on-error": "#690005", "error-container": "#93000a", "on-tertiary": "#342f2d", "surface-variant": "#353434", "on-secondary-fixed": "#1b1c1c", "on-primary-fixed-variant": "#454747", "primary-fixed": "#e2e2e2", outline: "#8e9192", "tertiary-fixed-dim": "#cdc5c1", "on-primary": "#2f3131", tertiary: "#fffbff", "secondary-container": "#474747", "surface-dim": "#141313", "on-error-container": "#ffdad6", "inverse-primary": "#5d5f5f", "on-tertiary-fixed": "#1f1b19", "on-secondary-container": "#b6b5b4", "surface-container-high": "#2a2a2a", "surface-container-low": "#1c1b1b", "on-primary-fixed": "#1a1c1c", "outline-variant": "#444748", background: "#141313"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {"card-gap": "16px", base: "8px", gutter: "24px", "container-padding-desktop": "40px", "container-padding-mobile": "20px"}, fontFamily: {"display-lg": ["Source Serif 4"], "label-sm": ["JetBrains Mono"], "label-md": ["JetBrains Mono"], "headline-lg-mobile": ["Source Serif 4"], "headline-lg": ["Source Serif 4"], "headline-md": ["Source Serif 4"], "body-lg": ["Inter"], "body-md": ["Inter"], headline: ["Source Serif Four"], display: ["Source Serif Four"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {"display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "600"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "500"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", fontWeight: "600"}], "headline-lg": ["32px", {lineHeight: "40px", fontWeight: "600"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "500"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}]}}}};</script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .glass-panel {
+            background: rgba(28, 27, 27, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid theme('colors.surface-container-high');
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col md:flex-row font-body-md text-body-md selection:bg-tertiary-container selection:text-on-tertiary-container bg-background text-on-background">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant dark:border-outline-variant fixed left-0 top-0 h-full w-64 flex-col p-base gap-4 z-40">
+<div class="px-4 py-6 mb-4">
+<h1 class="font-display-lg text-display-lg font-semibold text-primary dark:text-primary">TabOut</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 uppercase tracking-wider">Browser Manager</p>
+</div>
+<div class="flex-1 space-y-2">
+<a class="bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-xl font-bold px-4 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">tab</span>
+<span class="font-label-md text-label-md">Tabs</span>
+</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant px-4 py-3 font-medium flex items-center gap-3 hover:bg-surface-container-highest dark:hover:bg-surface-container-highest hover:text-on-surface dark:hover:text-on-surface rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-md text-label-md">Bookmarks</span>
+</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant px-4 py-3 font-medium flex items-center gap-3 hover:bg-surface-container-highest dark:hover:bg-surface-container-highest hover:text-on-surface dark:hover:text-on-surface rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">History</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<button class="w-full text-center px-4 py-3 border border-outline-variant text-on-surface hover:bg-surface-container-highest rounded-lg font-label-md text-label-md transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-sm">extension</span>
+                Manage Extensions
+            </button>
+</div>
+</nav>
+<!-- TopNavBar (Mobile) -->
+<header class="md:hidden flex justify-between items-center w-full px-gutter h-16 z-50 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant sticky top-0">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">search</span>
+</div>
+<h1 class="font-display-lg text-[24px] leading-tight text-primary dark:text-primary font-bold">TabOut</h1>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A close up portrait of a young professional in a softly lit corporate environment, dark mode aesthetic, smooth skin tones, neutral expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArb-5JS0Mo6DwrWMNXQa7vs18cB8ctphHjWkYk9puXHWFHS0bI5H0h1QJDXPabYkXstFn7atHodqLu-15t3Aj-InztR87bvG-wwzTtkuzGo-pJl2G6xuiA-3-hw87lrBmEEeOBGvAQ_71dAsNTRzoKXuEQeYv3V45N0lyEiBSIXhHASi2J_NxnNmsMxWo8SxycFwHhKx5J5lH62FfEv-91y7lAyZhHvi3_MpBCnoWhhPLzm9punRKD_P2OrtcmVRUq5iUDb4Ajs0M"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 p-container-padding-mobile md:p-container-padding-desktop max-w-[1200px] mx-auto w-full flex flex-col gap-8 pb-32">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-4">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-primary mb-2">Active Sessions</h2>
+<p class="text-on-surface-variant">You have 24 tabs open across 4 domains.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container border border-outline-variant rounded-lg text-on-surface hover:bg-surface-container-highest transition-colors font-label-md flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filter
+                </button>
+<button class="px-4 py-2 bg-primary-container text-on-primary-container rounded-lg font-label-md hover:bg-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> New Group
+                </button>
+</div>
+</div>
+<!-- Hero Image Ref -->
+<!-- Bento Grid Layout for Tab Groups -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-card-gap">
+<!-- Group Card: Google -->
+<div class="bg-surface-container-low border border-surface-container-high rounded-xl p-6 flex flex-col gap-4 hover:border-outline-variant transition-colors group relative">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary-fixed">language</span>
+</div>
+<div>
+<h3 class="font-headline-md text-base text-primary">Google Services</h3>
+<span class="font-label-sm text-on-surface-variant">8 Tabs</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="flex-1 space-y-2 mt-2">
+<div class="flex justify-between items-center py-2 border-b border-surface-container-high hover:bg-surface-container transition-colors -mx-2 px-2 rounded">
+<span class="truncate text-sm text-secondary">Inbox (3) - mail.google.com</span>
+<div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[16px]">content_copy</span></button>
+</div>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-container-high hover:bg-surface-container transition-colors -mx-2 px-2 rounded">
+<span class="truncate text-sm text-secondary">Q3 Planning - docs.google.com</span>
+</div>
+<div class="flex justify-between items-center py-2 hover:bg-surface-container transition-colors -mx-2 px-2 rounded">
+<span class="truncate text-sm text-secondary text-on-surface-variant italic">+ 6 more</span>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-surface-container-high flex gap-2">
+<button class="flex-1 py-2 text-center text-xs font-label-sm text-on-surface-variant bg-surface border border-outline-variant hover:bg-surface-container rounded transition-colors">Hibernate</button>
+<button class="flex-1 py-2 text-center text-xs font-label-sm text-surface bg-secondary hover:bg-primary-fixed rounded transition-colors">Focus</button>
+</div>
+</div>
+<!-- Group Card: CCswitch -->
+<div class="bg-surface-container-low border border-surface-container-high rounded-xl p-6 flex flex-col gap-4 hover:border-outline-variant transition-colors group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary-fixed">switch_access_shortcut</span>
+</div>
+<div>
+<h3 class="font-headline-md text-base text-primary">CCswitch Console</h3>
+<span class="font-label-sm text-on-surface-variant">4 Tabs</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="flex-1 space-y-2 mt-2">
+<div class="flex justify-between items-center py-2 border-b border-surface-container-high hover:bg-surface-container transition-colors -mx-2 px-2 rounded">
+<span class="truncate text-sm text-secondary">Dashboard - app.ccswitch.io</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-container-high hover:bg-surface-container transition-colors -mx-2 px-2 rounded">
+<span class="truncate text-sm text-secondary">Settings | API Keys</span>
+</div>
+</div>
+</div>
+<!-- Group Card: Localhost -->
+<div class="bg-surface-container-low border border-surface-container-high rounded-xl p-6 flex flex-col gap-4 hover:border-outline-variant transition-colors group lg:col-span-1 md:col-span-2">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary-fixed">dns</span>
+</div>
+<div>
+<h3 class="font-headline-md text-base text-primary">Development</h3>
+<span class="font-label-sm text-on-surface-variant">12 Tabs</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="flex-1 space-y-2 mt-2">
+<div class="flex justify-between items-center py-2 border-b border-surface-container-high hover:bg-surface-container transition-colors -mx-2 px-2 rounded">
+<span class="truncate text-sm text-secondary">localhost:3000 - React App</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-container-high hover:bg-surface-container transition-colors -mx-2 px-2 rounded">
+<span class="truncate text-sm text-secondary">localhost:8080 - API Server</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Quick Access Bar -->
+<div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 w-[90%] max-w-lg glass-panel rounded-full px-6 py-3 flex justify-between items-center z-50 shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="flex gap-6 items-center">
+<button class="flex flex-col items-center text-primary group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">search</span>
+<span class="font-label-sm text-[10px]">Search</span>
+</button>
+<button class="flex flex-col items-center text-on-surface-variant hover:text-primary transition-colors group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">folder_open</span>
+<span class="font-label-sm text-[10px]">Groups</span>
+</button>
+</div>
+<button class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center hover:bg-primary transition-colors hover:scale-105 transform shadow-lg">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<div class="flex gap-6 items-center">
+<button class="flex flex-col items-center text-on-surface-variant hover:text-primary transition-colors group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">auto_awesome</span>
+<span class="font-label-sm text-[10px]">Clean</span>
+</button>
+<button class="flex flex-col items-center text-on-surface-variant hover:text-primary transition-colors group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">sync</span>
+<span class="font-label-sm text-[10px]">Sync</span>
+</button>
+</div>
+</div>
+</body></html>
